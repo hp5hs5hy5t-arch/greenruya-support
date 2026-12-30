@@ -1,0 +1,13 @@
+{
+  "name": "Green Ruya Support (demo)",
+  "image": "mcr.microsoft.com/devcontainers/php:8.3",
+  "forwardPorts": [8099],
+  "portsAttributes": {
+    "8099": { "label": "Green Ruya Support portal", "onAutoForward": "openBrowserOnce" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "codespaces": { "openFiles": ["DEMO.md"] }
+  }
+}

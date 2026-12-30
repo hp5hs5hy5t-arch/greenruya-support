@@ -41,3 +41,11 @@ Real Microsoft sign-in, MySQL, real phones, and live email delivery were not tes
 
 ## لم يُتحقق منه بعد
 لم يُختبر الدخول الحقيقي بمايكروسوفت، ولا MySQL، ولا الهواتف الحقيقية، ولا إرسال البريد الفعلي. يجب فحصها عند أول تشغيل.
+
+---
+
+## Try it live / جرّبه مباشرة
+
+**EN:** Click the badge in `README.md`, or open `DEMO.md`. It opens a working copy of the portal in GitHub Codespaces with sample data and one-click sign-in for each role (Omar, Farah, Ahmed, Saud, an employee). You need a free GitHub account. Nothing real is stored and no email is sent.
+
+**AR:** افتح `DEMO.md` ثم اضغط على `Code` ثم `Codespaces` ثم `Create codespace on main`. بعد دقيقتين تفتح البوابة بتجربة كاملة وبيانات تجريبية، وتدخل بضغطة واحدة بدور عمر أو فرح أو أحمد أو سعود أو موظف. تحتاج حساب GitHub مجاني.

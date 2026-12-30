@@ -1,5 +1,7 @@
 # Green Ruya Support portal (`support.greenruya.com`)
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/hp5hs5hy5t-arch/greenruya-support) **Try it live with sample data: see [DEMO.md](DEMO.md).**
+
 PHP 8.1+ with PDO. SQLite by default, MySQL or MariaDB optional. No build step and no Composer packages.
 
 ## What it does
