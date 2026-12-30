@@ -73,7 +73,7 @@ function navGroups() {
     ] },
     role === 'admin' && { title: t('nav.g_system'), items: [
       ['/admin/settings/approvals', t('nav.set_approvals'), 'shield'], ['/admin/settings/currencies', t('nav.set_currencies'), 'wallet'],
-      ['/admin/settings/mail', t('nav.set_mail'), 'bell'], ['/admin/settings/categories', t('nav.set_categories'), 'list'], ['/admin/trash', t('nav.trash'), 'trash', b.trash],
+      ['/admin/settings/mail', t('nav.set_mail'), 'bell'], ['/admin/settings/categories', t('nav.set_categories'), 'list'], ['/admin/settings/security', t('nav.set_security'), 'shield'], ['/admin/trash', t('nav.trash'), 'trash', b.trash],
     ] },
   ].filter(Boolean).map(g => ({ ...g, items: g.items.filter(Boolean) })).filter(g => g.items.length);
 }

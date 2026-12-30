@@ -59,6 +59,4 @@ if (!in_array($domain, $allowed, true)) { audit('auth.denied', null, null, ['ema
 $user = user_for_email($email, trim((string)($claims['name'] ?? '')), isset($claims['oid']) ? (string)$claims['oid'] : null);
 if (!$user) { audit('auth.denied', null, null, ['email' => $email, 'reason' => 'inactive_or_unknown']); back('inactive'); }
 
-login_user($user);
-header('Location: ' . rtrim((string)cfg('app.url'), '/') . '/');
-exit;
+begin_sign_in($user);

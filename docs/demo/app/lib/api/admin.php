@@ -5,7 +5,11 @@ route('GET', 'users', function (array $u) {
     require_perm('users.manage');
     $locked = array_keys((array)cfg('staff', []));
     $items = q('SELECT ' . USER_COLS . ' FROM users WHERE deleted_at IS NULL ORDER BY active DESC, name');
-    foreach ($items as &$i) $i['role_locked'] = in_array(strtolower($i['email']), array_map('strtolower', $locked), true);
+    $pins = array_column(q('SELECT id, pin_hash, pin_locked_until FROM users'), null, 'id');
+    foreach ($items as &$i) {
+        $i['role_locked'] = in_array(strtolower($i['email']), array_map('strtolower', $locked), true);
+        $i['pin_state'] = pin_state($pins[$i['id']] ?? []);   // none, set or locked. The hash itself never leaves the server.
+    }
     return ['items' => $items];
 });
 

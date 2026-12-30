@@ -9,6 +9,7 @@ used = set()
 for f in glob.glob(root + '*.js') + glob.glob(root + 'views/*.js'):
     for m in re.finditer(r"\bt\(\s*'([a-z0-9_.]+)'", open(f).read()): used.add(m.group(1))
 dyn = {
+ 'pin': 'none set locked',
  'cat': 'laptop desktop mobile peripheral software cloud other', 'cycle': 'one_time monthly quarterly annual', 'kind': 'purchase subscription',
  'urg': 'low normal high', 'status': 'in_review approved rejected cancelled', 'sstatus': 'pending waiting approved rejected skipped',
  'step': 'admin assets finance', 'tcat': 'hardware software access network email other', 'tprio': 'low normal high urgent',

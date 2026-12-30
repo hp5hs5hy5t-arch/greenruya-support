@@ -71,7 +71,7 @@ page_head('Sign in · Green Ruya Support', $asset);
     <p class="login-note l-ar" lang="ar" dir="rtl">استخدم بريد الشركة.</p>
     <?php if ($dev): ?>
       <form class="dev-box" method="post" action="auth/dev.php">
-        <strong>Demo: choose who to sign in as · تجربة: اختر الشخص الذي تدخل باسمه</strong>
+        <strong>Demo: choose who to sign in as. Every sign-in asks for a 4-digit PIN. Only Omar has one at first; he sets the others in Admin &gt; Users.<br><span dir="rtl" lang="ar">تجربة: اختر الشخص الذي تدخل باسمه. كل دخول يطلب رقمًا سريًا. لعمر وحده رقم في البداية، وهو يحدد أرقام الباقين من الإدارة &gt; المستخدمون.</span></strong>
         <div>
         <?php foreach (q('SELECT id, name, email, role FROM users WHERE active = 1 ORDER BY role, name') as $u): ?>
           <button name="id" value="<?= (int)$u['id'] ?>" type="submit"><?= $h($u['name']) ?> <small><?= $h($u['role']) ?></small></button>

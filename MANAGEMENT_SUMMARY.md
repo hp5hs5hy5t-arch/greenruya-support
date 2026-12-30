@@ -44,6 +44,12 @@ Real Microsoft sign-in, MySQL, real phones, and live email delivery were not tes
 
 ---
 
+## Sign-in PIN / الرقم السري للدخول
+
+**EN:** After choosing an account (or after Microsoft sign-in), each person types a 4-digit PIN that Omar sets for them in Admin > Users. Five wrong tries lock the account for 15 minutes, and a new PIN unlocks it. PINs are stored only as hashes and never appear in the activity log. Omar can switch the PIN step off in System > Security. In the live demo the PIN is only a light barrier, because the demo runs in the visitor's browser.
+
+**AR:** بعد اختيار الحساب (أو بعد الدخول بحساب مايكروسوفت) يكتب كل شخص رقمًا سريًا من 4 أرقام يحدده له عمر من الإدارة > المستخدمون. خمس محاولات خاطئة تقفل الحساب 15 دقيقة، ورقم جديد يفتحه. تُخزن الأرقام كبصمة مشفرة فقط ولا تظهر في سجل النشاط. يستطيع عمر إيقاف الخطوة من النظام > الأمان. في العرض الحي الرقم حاجز بسيط فقط، لأن العرض يعمل داخل متصفح الزائر.
+
 ## Try it live / جرّبه مباشرة
 
 **EN:** Open the live demo. No account, nothing to install. It is the real portal with sample data, running inside your browser, with one-click sign-in for each role (Omar, Farah, Ahmed, Saud, an employee). Use Chrome or Edge. The first visit takes about 30 seconds. Your changes stay in your own browser and nobody else sees them.

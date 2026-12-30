@@ -339,6 +339,10 @@ function install_schema(): void
     ensure_column('devices', 'accessories', 'TEXT NULL');
     ensure_column('users', 'preferred_name', 'VARCHAR(80) NULL');
     ensure_column('users', 'deleted_at', 'DATETIME NULL');
+    ensure_column('users', 'pin_hash', 'VARCHAR(255) NULL');
+    ensure_column('users', 'pin_set_at', 'DATETIME NULL');
+    ensure_column('users', 'pin_fails', 'INT NOT NULL DEFAULT 0');
+    ensure_column('users', 'pin_locked_until', 'DATETIME NULL');
     seed_companies();
     backfill_user_companies();
 }
@@ -390,6 +394,10 @@ function seed_staff(): void
         $email = strtolower($email);
         if (!one('SELECT id FROM users WHERE email = ?', [$email])) {
             insert('users', ['email' => $email, 'name' => $s['name'], 'role' => $s['role'], 'company' => $s['company'] ?? null, 'active' => 1, 'created_at' => now()]);
+        }
+        // A first PIN for a staff account, as a hash made with `php bin/set-pin.php`. It only fills an empty PIN and never replaces one.
+        if (!empty($s['pin_hash']) && is_string($s['pin_hash'])) {
+            run('UPDATE users SET pin_hash = ?, pin_set_at = ? WHERE email = ? AND pin_hash IS NULL', [$s['pin_hash'], now(), $email]);
         }
     }
 }

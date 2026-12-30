@@ -81,6 +81,14 @@ html[dir=rtl] .login-art{inset-inline-end:-12%}
 .ms-logo i:nth-child(3){background:#00a4ef}.ms-logo i:nth-child(4){background:#ffb900}
 .lang-btn{justify-self:start;background:none;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:.35rem 1rem;cursor:pointer;margin-top:.5rem}
 .lang-btn:hover{border-color:#fff}
+.pin-who{margin:.2rem 0 .8rem;font-weight:600}
+.pin-who small{display:block;font-weight:400;opacity:.75}
+.pin-form{display:grid;gap:.9rem;justify-items:start}
+.pin-input{width:9.5rem;font:600 2rem/1 ui-monospace,Consolas,monospace;letter-spacing:.7rem;text-align:center;padding:.6rem .5rem .6rem 1.2rem;border-radius:12px;border:2px solid #ffffff66;background:#fff;color:var(--green-deep)}
+.pin-input:focus{outline:3px solid var(--sand);border-color:var(--sand)}
+.pin-go{border:0;cursor:pointer;font:inherit;font-weight:600}
+.pin-nopin{background:#ffffff1f;padding:.75rem 1rem;border-radius:10px}
+.pin-badge{display:inline-block}
 .dev-box{border:1px dashed #ffffff66;border-radius:12px;padding:.9rem;margin-top:.5rem;font-size:.85rem}
 .dev-box div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
 .dev-box button{background:#ffffff1f;border:0;color:#fff;border-radius:99px;padding:.3rem .8rem;cursor:pointer}
@@ -216,6 +224,9 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 .badge{display:inline-block;padding:.12rem .7rem;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap;background:#eceee8;color:#3d4a37}
 .s-in_review,.s-open,.s-pending,.s-ordered,.s-waiting_user{background:#fbe9d2;color:#7a4a10}
 .s-approved,.s-resolved,.s-active,.s-assigned{background:#e0efcf;color:#2f5a14}
+.s-set{background:#e0efcf;color:#2f5a14}
+.s-none{background:#e8e8e8;color:#4b5446}
+.s-locked{background:#f6dcd3;color:#7e2a12}
 .s-rejected,.s-retired{background:#f6dcd3;color:#7e2a12}
 .s-cancelled,.s-closed,.s-skipped,.s-waiting,.s-paused,.s-in_stock{background:#e8e8e8;color:#4b5446}
 .s-in_progress,.s-repair{background:#dbe9f0;color:#2f5568}

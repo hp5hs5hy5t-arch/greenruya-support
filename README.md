@@ -61,6 +61,20 @@ php bin/install.php
 
 The portal checks `state`, `nonce`, PKCE, issuer, audience, tenant and expiry, then only accepts emails from `allowed_domains`.
 
+## Sign-in PIN
+
+After Microsoft confirms who the person is, they type a 4-digit PIN that Omar sets in Admin > Users (the PIN button).
+Five wrong tries lock the account for 15 minutes. A new PIN unlocks it. PINs are stored as hashes and are never logged.
+Omar can switch the step off in System > Security (refused while an administrator has no PIN, so nobody is locked out).
+
+Omar's first PIN, after `php bin/install.php`:
+
+```
+php bin/set-pin.php omar@ovapac.com
+```
+
+The command asks for the digits, so they stay out of the shell history. If every administrator is locked out, run it again.
+
 ## Roles
 
 | Role | Who | Notes |

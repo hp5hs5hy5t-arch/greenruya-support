@@ -97,7 +97,7 @@ export async function controlView({ me }) {
 }
 
 // ---------------------------------------------------------------- settings
-const SECTIONS = ['approvals', 'currencies', 'mail', 'categories'];
+const SECTIONS = ['approvals', 'currencies', 'mail', 'categories', 'security'];
 
 function settingsShell(section, st, body, { save, reset }) {
   const banner = h('div', { class: 'banner', hidden: true, role: 'alert' });
@@ -176,6 +176,17 @@ async function mailSection() {
   });
 }
 
+async function securitySection() {
+  const st = await api.get('settings'), sec = st.security;
+  const on = checkbox('pin_required', t('set.pin_on'), sec.pin_required, t('set.pin_on_help'));
+  return settingsShell('security', st, h('div', {},
+    h('div', { class: 'card' }, h('h2', t('set.pin_card')), h('div', { class: 'form' }, on,
+      sec.people_without_pin ? h('p', { class: 'help' }, t('set.pin_missing', { n: sec.people_without_pin })) : null,
+      h('p', { class: 'help' }, t('set.pin_where'))))), {
+    save: async () => { await api.post('settings/save', { section: 'security', pin_required: on.querySelector('input').checked }); },
+  });
+}
+
 async function categoriesSection() {
   const st = await api.get('settings');
   const lists = { request: [], ticket: [] };
@@ -204,7 +215,7 @@ async function categoriesSection() {
 
 export async function settingsView({ args }) {
   const s = SECTIONS.includes(args[0]) ? args[0] : 'approvals';
-  return { approvals: approvalsSection, currencies: currenciesSection, mail: mailSection, categories: categoriesSection }[s]();
+  return { approvals: approvalsSection, currencies: currenciesSection, mail: mailSection, categories: categoriesSection, security: securitySection }[s]();
 }
 
 // ---------------------------------------------------------------- trash

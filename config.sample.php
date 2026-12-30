@@ -27,6 +27,10 @@ return [
         'auto_provision'  => true,                         // create an employee record on first sign-in
     ],
 
+    // Sign-in PIN. After Microsoft confirms who the person is, they type a 4-digit PIN that Omar set for them (Admin > Users > PIN).
+    // Omar's first PIN: run `php bin/set-pin.php omar@ovapac.com` after install. Omar can turn PINs off in System > Security.
+    'security' => ['pin_required' => true],
+
     // Fixed roles. Anyone signing in with one of these emails gets that role.
     // Everyone else is an ordinary employee. Roles can be changed later in Admin > Users.
     'staff' => [

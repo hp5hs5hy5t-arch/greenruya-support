@@ -31,12 +31,24 @@ export async function usersView({ me, refresh }) {
     body.push(h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'active', checked: !!Number(u.active) }), t('f.active')));
     modal({ title: t('users.edit'), body, onSubmit: async (data) => { await api.post('user/save', { id: u.id, ...data }); toast(t('saved')); refresh(); } });
   };
+  const pin = (u) => {
+    const body = [h('p', { class: 'help' }, t('pin.help')),
+      field('pin', t('pin.new'), input('pin', { type: 'password', max: 4, inputmode: 'numeric' })),
+      field('pin2', t('pin.repeat'), input('pin2', { type: 'password', max: 4, inputmode: 'numeric' }))];
+    if (u.pin_state === 'locked') body.unshift(h('p', { class: 'banner' }, t('pin.state_locked')));
+    const dlg = modal({ title: t('pin.title', { name: u.name }), body, submitLabel: t('save'),
+      onSubmit: async (data) => { await api.post('user/pin', { id: u.id, pin: data.pin, pin2: data.pin2 }); toast(t('pin.saved')); refresh(); } });
+    if (u.pin_state !== 'none' && Number(u.id) !== Number(me.user.id)) {
+      dlg.querySelector('.dlg-f').prepend(h('button', { class: 'btn danger-o', type: 'button', onclick: () => modal({ title: t('pin.remove'), danger: true, submitLabel: t('pin.remove'),
+        body: [h('p', t('pin.remove_text', { name: u.name }))], onSubmit: async () => { await api.post('user/pin/clear', { id: u.id }); dlg.close(); toast(t('pin.removed')); refresh(); } }) }, t('pin.remove')));
+    }
+  };
   return h('div', {}, h('div', { class: 'page-head' }, h('div', {}, h('h1', t('nav.users')), h('p', t('users.sub'))), h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: add }, t('users.add')))),
-    h('div', { class: 'table-wrap' }, h('table', {}, h('thead', h('tr', h('th', t('col.name')), h('th', t('f.role')), h('th', t('f.company')), h('th', t('f.department')), h('th', t('prof.last_login')), h('th', t('col.status')), h('th', ''))),
+    h('div', { class: 'table-wrap' }, h('table', {}, h('thead', h('tr', h('th', t('col.name')), h('th', t('f.role')), h('th', t('f.company')), h('th', t('f.department')), h('th', t('prof.last_login')), h('th', t('col.status')), h('th', t('pin.col')), h('th', ''))),
       h('tbody', items.map(u => h('tr', {}, h('td', h('a', { class: 'row-link', href: '#/employee/' + u.id }, u.name), h('small', u.email)),
         h('td', t('role.' + u.role)), h('td', u.company || '—'), h('td', u.department || '—'), h('td', dateTime(u.last_login)),
-        h('td', badge('substatus', Number(u.active) ? 'active' : 'paused')),
-        h('td', { class: 'nowrap' }, h('button', { class: 'btn sm', type: 'button', onclick: () => edit(u) }, t('edit')), ' ', deleteButton(me, { kind: 'user', id: u.id, name: u.name, after: refresh }))))))));
+        h('td', badge('substatus', Number(u.active) ? 'active' : 'paused')), h('td', badge('pin', u.pin_state || 'none')),
+        h('td', { class: 'nowrap' }, h('button', { class: 'btn sm', type: 'button', onclick: () => edit(u) }, t('edit')), ' ', h('button', { class: 'btn sm', type: 'button', onclick: () => pin(u) }, t('pin.btn')), ' ', deleteButton(me, { kind: 'user', id: u.id, name: u.name, after: refresh }))))))));
 }
 
 /** Short device name from a user agent string. */

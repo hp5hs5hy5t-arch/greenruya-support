@@ -12,7 +12,7 @@ $GLOBALS['CFG'] = require $cfgFile;
 
 /** Settings that Omar can change in the portal. They win over config.php. Passwords and keys are never here. */
 const SETTING_PATHS = ['workflow', 'fx_to_sar', 'currencies', 'admin_can_override_steps', 'mail.enabled', 'mail.from', 'mail.from_name',
-    'reminders.d3', 'reminders.d1', 'reports.weekly', 'reports.monthly', 'reports.devices', 'categories.request', 'categories.ticket'];
+    'reminders.d3', 'reminders.d1', 'reports.weekly', 'reports.monthly', 'reports.devices', 'categories.request', 'categories.ticket', 'security.pin_required'];
 
 function setting_overrides(bool $reset = false): array
 {
@@ -50,6 +50,7 @@ require ROOT . '/lib/http.php';
 require ROOT . '/lib/audit.php';
 require ROOT . '/lib/access.php';
 require ROOT . '/lib/auth.php';
+require ROOT . '/lib/pin.php';
 require ROOT . '/lib/mail.php';
 require ROOT . '/lib/notify.php';
 require ROOT . '/lib/workflow.php';

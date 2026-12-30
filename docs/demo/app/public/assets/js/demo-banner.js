@@ -12,3 +12,7 @@ document.body.append(pill);
 
 const roles = { admin: 'Super admin · مدير النظام', assets: 'IT assets · الأصول', finance: 'Finance · المالية', gm: 'General manager · المدير العام', employee: 'Employee · موظف' };
 document.querySelectorAll('.dev-box button small').forEach(el => { el.textContent = roles[el.textContent.trim()] || el.textContent; });
+
+// PIN page, account without a PIN: say how the demo gets one.
+document.querySelectorAll('.pin-nopin.l-en').forEach(el => { el.textContent += ' Demo tip: sign in as Omar first and set the PIN in Admin > Users.'; });
+document.querySelectorAll('.pin-nopin.l-ar').forEach(el => { el.textContent += ' تلميح للعرض: ادخل أولًا باسم عمر وحدد الرقم من الإدارة > المستخدمون.'; });

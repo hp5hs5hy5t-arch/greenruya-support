@@ -73,6 +73,8 @@ function settings_payload(): array
             'reminders' => ['d3' => (bool)cfg('reminders.d3', true), 'd1' => (bool)cfg('reminders.d1', true)],
             'reports' => ['weekly' => (bool)cfg('reports.weekly', true), 'monthly' => (bool)cfg('reports.monthly', true), 'devices' => (bool)cfg('reports.devices', true)]],
         'categories' => ['request' => category_list('request'), 'ticket' => category_list('ticket')],
+        'security' => ['pin_required' => pin_required(), 'admins_without_pin' => (int)val("SELECT COUNT(*) FROM users WHERE role = 'admin' AND active = 1 AND deleted_at IS NULL AND pin_hash IS NULL"),
+            'people_without_pin' => (int)val('SELECT COUNT(*) FROM users WHERE active = 1 AND deleted_at IS NULL AND pin_hash IS NULL')],
         'overridden' => array_keys(setting_overrides()),
     ];
 }
@@ -130,6 +132,13 @@ route('POST', 'settings/save', function (array $u, array $in) {
             fail_if($e);
             setting_save('categories.request', $req, $u); setting_save('categories.ticket', $tic, $u);
             break;
+        case 'security':
+            $on = !empty($in['pin_required']);
+            // Turning PINs on while an administrator has none would lock everybody out of the admin screens.
+            if ($on && (int)val("SELECT COUNT(*) FROM users WHERE role = 'admin' AND active = 1 AND deleted_at IS NULL AND pin_hash IS NULL") > 0) $e['pin_required'] = 'admin_no_pin';
+            fail_if($e);
+            setting_save('security.pin_required', $on, $u);
+            break;
         default: throw new ApiError(422, 'validation', ['section' => 'invalid']);
     }
     audit('settings.update', 'settings', null, ['section' => $in['section']], $u);
@@ -139,12 +148,38 @@ route('POST', 'settings/save', function (array $u, array $in) {
 route('POST', 'settings/reset', function (array $u, array $in) {
     admin_only($u);
     $map = ['approvals' => ['workflow', 'admin_can_override_steps'], 'currencies' => ['currencies', 'fx_to_sar'], 'categories' => ['categories.request', 'categories.ticket'],
+        'security' => ['security.pin_required'],
         'mail' => ['mail.enabled', 'mail.from', 'mail.from_name', 'reminders.d3', 'reminders.d1', 'reports.weekly', 'reports.monthly', 'reports.devices']];
     $sec = (string)($in['section'] ?? '');
     if (!isset($map[$sec])) throw new ApiError(422, 'validation', ['section' => 'invalid']);
     foreach ($map[$sec] as $p) setting_reset($p);
     audit('settings.reset', 'settings', null, ['section' => $sec], $u);
     return ['ok' => true] + settings_payload();
+});
+
+// ---- sign-in PINs ---------------------------------------------------------------------------------------
+route('POST', 'user/pin', function (array $u, array $in) {
+    admin_only($u);
+    $id = row_id($in);
+    $target = one('SELECT ' . USER_COLS . ' FROM users WHERE id = ? AND deleted_at IS NULL', [$id]);
+    if (!$target) throw new ApiError(404, 'not_found');
+    $e = [];
+    $pin = (string)($in['pin'] ?? ''); $again = (string)($in['pin2'] ?? '');
+    if (!pin_format_ok($pin)) $e['pin'] = 'invalid';
+    elseif (pin_is_weak($pin)) $e['pin'] = 'weak_pin';
+    elseif ($pin !== $again) $e['pin2'] = 'pin_mismatch';
+    fail_if($e);
+    pin_store($id, $pin, $u);
+    return ['ok' => true];
+});
+
+route('POST', 'user/pin/clear', function (array $u, array $in) {
+    admin_only($u);
+    $id = row_id($in);
+    if (!one('SELECT id FROM users WHERE id = ? AND deleted_at IS NULL', [$id])) throw new ApiError(404, 'not_found');
+    if ($id === (int)$u['id']) throw new ApiError(409, 'self_clear');
+    pin_store($id, null, $u);
+    return ['ok' => true];
 });
 
 // ---- trash and deleting --------------------------------------------------------------------------------

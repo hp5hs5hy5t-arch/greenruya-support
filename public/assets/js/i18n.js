@@ -99,6 +99,16 @@ en: {
 'pay.sub': 'Cards and accounts Finance pays with. Store a short reference only, never a full number.', 'pay.add': 'Add payment method', 'pay.edit': 'Edit payment method',
 'f.label': 'Name', 'ph.pay_label': 'Company Visa', 'f.pm_kind': 'Kind', 'f.pm_details': 'Reference', 'ph.pay_details': 'Visa ending 4242', 'help.pay_details': 'Last four digits or an account nickname only.',
 'pmkind.card': 'Card', 'pmkind.bank': 'Bank transfer', 'pmkind.invoice': 'Invoice', 'pmkind.other': 'Other',
+'pin.none': 'No PIN', 'pin.set': 'PIN set', 'pin.locked': 'Locked', 'pin.col': 'PIN', 'pin.btn': 'PIN',
+'pin.title': 'Sign-in PIN for {name}', 'pin.help': 'A 4-digit number. The person types it after choosing their account. Pick one that is not easy to guess. Setting a new PIN also unlocks the account.',
+'pin.new': 'New PIN', 'pin.repeat': 'Repeat the PIN', 'pin.saved': 'PIN saved.', 'pin.remove': 'Remove the PIN', 'pin.removed': 'PIN removed.',
+'pin.remove_text': '{name} will not be able to sign in until you set a new PIN.', 'pin.state_locked': 'This account is locked after too many wrong tries. Saving a new PIN unlocks it.',
+'nav.set_security': 'Security', 'set.sub_security': 'The PIN that people type after they choose their account.', 'set.pin_card': 'Sign-in PIN',
+'set.pin_on': 'Ask for a 4-digit PIN at every sign-in', 'set.pin_on_help': 'Five wrong tries lock the account for 15 minutes. The PIN is stored only as a hash.',
+'set.pin_missing': '{n} active people have no PIN yet. They cannot sign in until you set one.', 'set.pin_where': 'You set each person\'s PIN in Admin > Users, with the PIN button.',
+'err.admin_no_pin': 'Set a PIN for every administrator first, or you would lock yourself out.', 'err.weak_pin': 'Too easy to guess. Avoid 1234, 1111 and similar.',
+'err.pin_mismatch': 'The two PINs are different.', 'err.self_clear': 'You cannot remove your own PIN.',
+
 'users.sub': 'Change roles and IT details. The four staff accounts keep their fixed roles.', 'users.edit': 'Edit user', 'users.locked': 'This role is fixed by the system settings.',
 'audit.sub': 'Every sign-in, approval and change, with who did it and when.', 'audit.when': 'When', 'audit.who': 'Who', 'audit.action': 'Action', 'audit.detail': 'Detail',
 
@@ -564,6 +574,16 @@ ar: {
 'pay.sub': 'البطاقات والحسابات التي تدفع منها المالية. احفظ مرجعًا قصيرًا فقط، وليس الرقم كاملًا.', 'pay.add': 'إضافة طريقة دفع', 'pay.edit': 'تعديل طريقة الدفع',
 'f.label': 'الاسم', 'ph.pay_label': 'بطاقة الشركة', 'f.pm_kind': 'النوع', 'f.pm_details': 'المرجع', 'ph.pay_details': 'بطاقة تنتهي بـ 4242', 'help.pay_details': 'آخر أربعة أرقام أو اسم الحساب فقط.',
 'pmkind.card': 'بطاقة', 'pmkind.bank': 'حوالة بنكية', 'pmkind.invoice': 'فاتورة', 'pmkind.other': 'أخرى',
+'pin.none': 'بلا رقم', 'pin.set': 'الرقم محدد', 'pin.locked': 'مقفل', 'pin.col': 'الرقم السري', 'pin.btn': 'الرقم السري',
+'pin.title': 'الرقم السري لدخول {name}', 'pin.help': 'رقم من 4 أرقام. يكتبه الشخص بعد اختيار حسابه. اختر رقمًا يصعب تخمينه. تحديد رقم جديد يفتح الحساب إن كان مقفلًا.',
+'pin.new': 'الرقم الجديد', 'pin.repeat': 'أعد كتابة الرقم', 'pin.saved': 'تم حفظ الرقم.', 'pin.remove': 'حذف الرقم', 'pin.removed': 'تم حذف الرقم.',
+'pin.remove_text': 'لن يستطيع {name} الدخول حتى تحدد له رقمًا جديدًا.', 'pin.state_locked': 'هذا الحساب مقفل بعد محاولات خاطئة كثيرة. حفظ رقم جديد يفتحه.',
+'nav.set_security': 'الأمان', 'set.sub_security': 'الرقم السري الذي يكتبه الأشخاص بعد اختيار حساباتهم.', 'set.pin_card': 'الرقم السري للدخول',
+'set.pin_on': 'اطلب رقمًا سريًا من 4 أرقام عند كل دخول', 'set.pin_on_help': 'خمس محاولات خاطئة تقفل الحساب 15 دقيقة. يُخزن الرقم على شكل بصمة مشفرة فقط.',
+'set.pin_missing': '{n} من الأشخاص الفعالين بلا رقم سري بعد. لا يستطيعون الدخول حتى تحدد لهم رقمًا.', 'set.pin_where': 'تحدد رقم كل شخص من الإدارة > المستخدمون، بزر الرقم السري.',
+'err.admin_no_pin': 'حدد رقمًا سريًا لكل مسؤول أولًا، وإلا تُقفل على نفسك.', 'err.weak_pin': 'الرقم سهل التخمين. تجنب 1234 و1111 وما يشبههما.',
+'err.pin_mismatch': 'الرقمان مختلفان.', 'err.self_clear': 'لا يمكنك حذف رقمك السري.',
+
 'users.sub': 'غيّر الأدوار والبيانات التقنية. حسابات الإدارة الأربعة أدوارها ثابتة.', 'users.edit': 'تعديل المستخدم', 'users.locked': 'هذا الدور ثابت من إعدادات النظام.',
 'audit.sub': 'كل دخول وموافقة وتغيير، مع من فعله ومتى.', 'audit.when': 'متى', 'audit.who': 'من', 'audit.action': 'الإجراء', 'audit.detail': 'التفاصيل',
 

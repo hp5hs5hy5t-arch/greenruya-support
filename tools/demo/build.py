@@ -59,8 +59,12 @@ def main():
     s = idx.read_text()
     assert s.count('</body></html>') == 2, 'index.php changed: update the demo patch'
     s = s.replace('</body></html>', '<script type="module" src="assets/js/demo-banner.js"></script></body></html>')
-    s = s.replace('<strong>Local testing only</strong>', '<strong>Demo: choose who to sign in as · تجربة: اختر الشخص الذي تدخل باسمه</strong>')
+    s = s.replace('<strong>Local testing only</strong>', '<strong>Demo: choose who to sign in as. Every sign-in asks for a 4-digit PIN. Only Omar has one at first; he sets the others in Admin &gt; Users.<br><span dir="rtl" lang="ar">تجربة: اختر الشخص الذي تدخل باسمه. كل دخول يطلب رقمًا سريًا. لعمر وحده رقم في البداية، وهو يحدد أرقام الباقين من الإدارة &gt; المستخدمون.</span></strong>')
     idx.write_text(s)
+    pin = app / 'public' / 'auth' / 'pin.php'
+    s = pin.read_text()
+    assert s.count('</body></html>') == 1, 'pin.php changed: update the demo patch'
+    pin.write_text(s.replace('</body></html>', '<script type="module" src="../assets/js/demo-banner.js"></script></body></html>'))
     manifest = sorted(str(p.relative_to(app)).replace(os.sep, '/') for p in app.rglob('*') if p.is_file())
     h = hashlib.sha256()
     for f in manifest: h.update(f.encode()); h.update((app / f).read_bytes())

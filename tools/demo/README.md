@@ -20,6 +20,12 @@ Commit the new `docs/demo/` folder. GitHub Pages serves it as plain static files
 - A new build changes the version in `manifest.json`. A visitor with an older copy is reset to the new one automatically (sample data starts again).
 - `?reset=1` on the demo address wipes the visitor's copy. The orange "Demo" pill does the same.
 
+## The PIN in the demo
+
+The demo asks for a sign-in PIN like the real portal. Omar's first PIN is stored as a hash in `.devcontainer/config.demo.php`.
+Because the demo runs entirely in the visitor's browser and the repository is public, this is a barrier for casual visitors only.
+Anyone technical can read how it is checked, and a 4-digit PIN can be guessed from its hash. In the real portal the PIN is checked on the server, with a lock after five wrong tries.
+
 ## Limits
 
 - Needs a recent Chrome, Edge or Safari over `https` (module service workers). Firefox may not work.

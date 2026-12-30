@@ -15,6 +15,11 @@ This opens a working copy of the portal with **sample data**. Nothing here is re
 
 You will see a sign-in page with one button per sample person. Click a name to sign in as that person. (The real portal uses the company Microsoft account.)
 
+## Sign-in PIN
+Every sign-in asks for a 4-digit PIN. At first only Omar has one, and Omar gives you his PIN himself (it is not written here).
+Sign in as Omar, open **Admin > Users**, press **PIN** next to a person, and set theirs. Then that person can sign in.
+(In the live demo each visitor has a private copy, so this setup is repeated once per visitor.)
+
 ## Who to sign in as
 | Sign in as | Role | What to look at |
 |---|---|---|
