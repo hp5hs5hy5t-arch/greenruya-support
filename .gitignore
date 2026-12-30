@@ -1,0 +1,12 @@
+# Secrets and local data: never upload these
+config.php
+storage/*.sqlite*
+*.log
+__pycache__/
+.DS_Store
+storage/logs/*
+storage/uploads/*
+storage/trash/*
+!storage/logs/.gitkeep
+!storage/uploads/.gitkeep
+!storage/trash/.gitkeep
