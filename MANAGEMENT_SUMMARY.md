@@ -48,8 +48,8 @@ Real Microsoft sign-in, MySQL, real phones, and live email delivery were not tes
 
 **EN:** Open the live demo. No account, nothing to install. It is the real portal with sample data, running inside your browser, with one-click sign-in for each role (Omar, Farah, Ahmed, Saud, an employee). Use Chrome or Edge. The first visit takes about 30 seconds. Your changes stay in your own browser and nobody else sees them.
 
-`https://hp5hs5hy5t-arch.github.io/greenruya-support/docs/demo/`
+`https://hp5hs5hy5t-arch.github.io/greenruya-support/demo/`
 
-A screenshot tour is at `https://hp5hs5hy5t-arch.github.io/greenruya-support/docs/`. Developers can also open the code in GitHub Codespaces (see `DEMO.md`).
+A screenshot tour is at `https://hp5hs5hy5t-arch.github.io/greenruya-support/`. Developers can also open the code in GitHub Codespaces (see `DEMO.md`).
 
 **AR:** افتح العرض المباشر من الرابط أعلاه. لا يحتاج حسابًا ولا تثبيتًا. هي البوابة الحقيقية ببيانات تجريبية داخل متصفحك، وتدخل بضغطة واحدة بدور عمر أو فرح أو أحمد أو سعود أو موظف. استخدم Chrome أو Edge. أول زيارة تستغرق نحو 30 ثانية. تبقى تغييراتك في متصفحك فقط ولا يراها أحد غيرك.
