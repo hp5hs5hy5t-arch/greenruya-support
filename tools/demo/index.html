@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#122d09">
+<title>Green Ruya Support · Live demo</title>
+<link rel="stylesheet" href="loader.css">
+</head>
+<body>
+<main class="card">
+  <h1>Green Ruya Support</h1>
+  <p class="sub">Live demo · <span dir="rtl" lang="ar">عرض تجريبي مباشر</span></p>
+  <div id="state">
+    <p id="msg-en">Starting your private copy of the portal…</p>
+    <p id="msg-ar" dir="rtl" lang="ar">جارٍ تجهيز نسختك الخاصة من البوابة…</p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="note" id="note-en">First time only: about 20 to 40 seconds.</p>
+    <p class="note" id="note-ar" dir="rtl" lang="ar">أول مرة فقط: من 20 إلى 40 ثانية تقريبًا.</p>
+  </div>
+  <div id="fail" hidden>
+    <p id="fail-en"></p>
+    <p id="fail-ar" dir="rtl" lang="ar"></p>
+  </div>
+  <p class="fine">
+    This is the real portal with sample data, running inside your browser. Nothing is sent anywhere and nothing is real.<br>
+    <span dir="rtl" lang="ar">هذه هي البوابة الحقيقية ببيانات تجريبية، وتعمل داخل متصفحك. لا يُرسل شيء لأي جهة ولا توجد بيانات حقيقية.</span>
+  </p>
+  <p class="fine"><a href="?reset=1">Reset the demo · إعادة ضبط العرض</a></p>
+</main>
+<script type="module" src="loader.js"></script>
+</body>
+</html>

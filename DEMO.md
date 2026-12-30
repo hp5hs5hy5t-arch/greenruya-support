@@ -1,6 +1,10 @@
 # Try the portal live (GitHub Codespaces)
 
-> **No GitHub account?** Open the screenshot tour instead: https://hp5hs5hy5t-arch.github.io/greenruya-support/
+> **No GitHub account? Use the live demo (nothing to install):**
+> https://hp5hs5hy5t-arch.github.io/greenruya-support/docs/demo/
+>
+> It is the real portal with sample data, running inside your browser. Use Chrome or Edge. The first visit takes about 30 seconds.
+> A screenshot tour is at https://hp5hs5hy5t-arch.github.io/greenruya-support/docs/
 
 This opens a working copy of the portal with **sample data**. Nothing here is real, and nothing is sent by email.
 

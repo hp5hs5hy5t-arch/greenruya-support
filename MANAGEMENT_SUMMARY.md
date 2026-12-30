@@ -46,6 +46,10 @@ Real Microsoft sign-in, MySQL, real phones, and live email delivery were not tes
 
 ## Try it live / جرّبه مباشرة
 
-**EN:** Click the badge in `README.md`, or open `DEMO.md`. It opens a working copy of the portal in GitHub Codespaces with sample data and one-click sign-in for each role (Omar, Farah, Ahmed, Saud, an employee). You need a free GitHub account. Nothing real is stored and no email is sent.
+**EN:** Open the live demo. No account, nothing to install. It is the real portal with sample data, running inside your browser, with one-click sign-in for each role (Omar, Farah, Ahmed, Saud, an employee). Use Chrome or Edge. The first visit takes about 30 seconds. Your changes stay in your own browser and nobody else sees them.
 
-**AR:** افتح `DEMO.md` ثم اضغط على `Code` ثم `Codespaces` ثم `Create codespace on main`. بعد دقيقتين تفتح البوابة بتجربة كاملة وبيانات تجريبية، وتدخل بضغطة واحدة بدور عمر أو فرح أو أحمد أو سعود أو موظف. تحتاج حساب GitHub مجاني.
+`https://hp5hs5hy5t-arch.github.io/greenruya-support/docs/demo/`
+
+A screenshot tour is at `https://hp5hs5hy5t-arch.github.io/greenruya-support/docs/`. Developers can also open the code in GitHub Codespaces (see `DEMO.md`).
+
+**AR:** افتح العرض المباشر من الرابط أعلاه. لا يحتاج حسابًا ولا تثبيتًا. هي البوابة الحقيقية ببيانات تجريبية داخل متصفحك، وتدخل بضغطة واحدة بدور عمر أو فرح أو أحمد أو سعود أو موظف. استخدم Chrome أو Edge. أول زيارة تستغرق نحو 30 ثانية. تبقى تغييراتك في متصفحك فقط ولا يراها أحد غيرك.

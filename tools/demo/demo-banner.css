@@ -1,0 +1,4 @@
+.demo-pill { position: fixed; z-index: 50; inset-block-end: .7rem; inset-inline-end: .7rem; padding: .3rem .7rem; border-radius: 999px; background: #d89b4e; color: #1b2a14; font: 600 .75rem/1.2 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); opacity: .92; }
+.demo-pill:hover, .demo-pill:focus-visible { opacity: 1; outline: 2px solid #1b2a14; }
+.dev-box small { display: block; opacity: .75; font-size: .72rem; }
+@media print { .demo-pill { display: none; } }
