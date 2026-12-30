@@ -542,3 +542,5 @@ td select{max-width:100%}
 .stack>*,.chart-card,.table-wrap{min-width:0}
 .chart-card .table-wrap{overflow-x:auto}
 .chart-card td input{min-width:7rem}
+td.nowrap:has(>.btn){white-space:normal;min-width:84px}
+td.nowrap:has(>.btn) .btn{margin:.12rem .1rem}
