@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Ruya Support portal: preview for management</title>
+<meta name="claude:search" content="A screenshot tour of an internal IT support portal for a company group. It shows requests with a three-step approval, tickets, devices, subscriptions, finance charts, reports, and an admin control panel with settings and a trash. Screens are shown in English and Arabic, on desktop and phone, with demo data.">
+<style>
+:root{--deep:#122d09;--green:#669726;--paper:#f6f7f4;--ink:#263022;--muted:#5d6a57;--line:#e2e5dc;--sand:#d69e5f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header.top{background:var(--deep);color:#fff;padding:clamp(1.5rem,5vw,3.5rem) clamp(1rem,5vw,3rem)}
+header.top .in{max-width:1100px;margin:auto}
+h1{font:600 clamp(1.7rem,4vw,2.6rem)/1.15 Georgia,"Times New Roman",serif;margin:0 0 .6rem;letter-spacing:.01em}
+header.top p{margin:.2rem 0;max-width:62ch;color:#d9e6cc}
+header.top .ar{direction:rtl;text-align:right;margin-top:.9rem;color:#e9f1df}
+.links{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.links a{color:#fff;border:1px solid #ffffff55;border-radius:99px;padding:.4rem 1rem;text-decoration:none;font-weight:600;font-size:.92rem}
+.links a:hover{background:#ffffff1f}
+main{max-width:1100px;margin:auto;padding:1.5rem clamp(1rem,5vw,3rem) 4rem}
+.note{background:#fff7e8;border:1px solid #f0cf8f;border-radius:12px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.94rem}
+nav.jump{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+nav.jump a{padding:.35rem .9rem;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
+nav.jump a:hover{border-color:var(--deep)}
+section.grp{margin-bottom:3rem}
+section.grp>h2{font:600 1.5rem/1.2 Georgia,serif;margin:0 0 .3rem;color:var(--deep)}
+section.grp>p.lead{margin:0 0 1.4rem;color:var(--muted);max-width:70ch}
+figure{margin:0 0 2.2rem}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 6px 24px rgba(18,45,9,.07)}
+.shot img{display:block;width:100%;height:auto}
+.shot.tall{max-height:640px;overflow:hidden;position:relative}
+.shot.tall::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#fff)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.phones{display:flex;gap:1.2rem;flex-wrap:wrap}
+.phones figure{flex:0 1 260px;margin:0}
+figcaption{margin-top:.7rem;max-width:72ch}
+figcaption b{display:block;font-size:1.02rem}
+figcaption span{display:block;color:var(--muted);font-size:.93rem}
+figcaption .ar{direction:rtl;text-align:right;margin-top:.25rem}
+.hint{color:var(--muted);font-size:.85rem;margin:-.4rem 0 1.4rem}
+dialog{border:0;padding:0;background:transparent;max-width:min(1300px,96vw);width:96vw}
+dialog::backdrop{background:#0b1a06cc}
+.box{background:#fff;border-radius:12px;max-height:92vh;overflow:auto;position:relative}
+.box img{display:block;width:100%;height:auto}
+.x{position:sticky;top:.6rem;float:right;margin:.6rem;z-index:2;background:var(--deep);color:#fff;border:0;border-radius:99px;padding:.45rem 1rem;font-weight:600;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:1.4rem clamp(1rem,5vw,3rem);color:var(--muted);font-size:.9rem;max-width:1100px;margin:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Green Ruya Support portal</h1>
+  <p>One place for IT requests, tickets, devices, subscriptions and payments across the group. Every purchase is approved in order: Omar, then Farah, then Ahmed.</p>
+  <p class="ar" lang="ar">بوابة واحدة لطلبات تقنية المعلومات والتذاكر والأجهزة والاشتراكات والمدفوعات في المجموعة. كل طلب شراء يمر بالموافقات بالترتيب: عمر، ثم فرح، ثم أحمد.</p>
+  <div class="links"><a href="https://github.com/hp5hs5hy5t-arch/greenruya-support">Code on GitHub</a><a href="https://github.com/hp5hs5hy5t-arch/greenruya-support/blob/main/MANAGEMENT_SUMMARY.md">Summary for management</a></div>
+</div></header>
+
+<main>
+<p class="note"><b>Preview only.</b> These are screenshots of the portal running on sample data, not the live system. Click any picture to enlarge it. · هذه لقطات من النظام ببيانات تجريبية وليست النظام الفعلي. اضغط على أي صورة لتكبيرها.</p>
+
+<nav class="jump" aria-label="Sections"><a href="#everyone">Everyone</a><a href="#finance">Finance and reports</a><a href="#assets">Devices and subscriptions</a><a href="#admin">Omar: control panel</a><a href="#lang">Arabic and phone</a></nav>
+
+<section class="grp" id="everyone">
+  <h2>For every employee</h2>
+  <p class="lead">Sign in with the company Microsoft account. The menu shows only what the person's role needs, and the company logo follows their email domain.</p>
+  <figure>
+    <button class="shot" data-full="img/01-login.webp" aria-label="Enlarge: sign in"><img src="img/01-login.webp" alt="Sign-in page of the Green Ruya Support portal" width="1366" height="860" loading="lazy"></button>
+    <figcaption><b>Sign in</b><span>Microsoft sign-in only, limited to the company domains.</span><span class="ar" lang="ar">الدخول بحساب مايكروسوفت للشركة فقط.</span></figcaption>
+  </figure>
+  <figure>
+    <button class="shot tall" data-full="img/06-request.webp" aria-label="Enlarge: a request being approved"><img src="img/06-request.webp" alt="A request with its details, three approval steps, comments and the decision panel" loading="lazy"></button>
+    <figcaption><b>A request and its approval steps</b><span>Details, who it is waiting for, comments, and the approve or reject panel for the person whose turn it is.</span><span class="ar" lang="ar">تفاصيل الطلب، ومن ينتظره، والتعليقات، ولوحة القرار لمن جاء دوره.</span></figcaption>
+  </figure>
+</section>
+
+<section class="grp" id="finance">
+  <h2>Finance and reports</h2>
+  <p class="lead">Ahmed confirms each payment before its date, Omar marks it paid and attaches the invoice, and Ahmed receives it by email.</p>
+  <figure>
+    <button class="shot tall" data-full="img/03-finance.webp" aria-label="Enlarge: finance page"><img src="img/03-finance.webp" alt="Finance page with totals, charts by provider and company, payments by month and upcoming payments" loading="lazy"></button>
+    <figcaption><b>Finance</b><span>Due this week and month, the yearly run rate, spend by provider, company and payment method, and every upcoming payment.</span><span class="ar" lang="ar">المستحق هذا الأسبوع والشهر، والتكلفة السنوية، والصرف حسب المزوّد والشركة وطريقة الدفع، وكل الدفعات القادمة.</span></figcaption>
+  </figure>
+  <figure>
+    <button class="shot tall" data-full="img/13-reports.webp" aria-label="Enlarge: finance report"><img src="img/13-reports.webp" alt="Finance report with filters and export buttons" loading="lazy"></button>
+    <figcaption><b>Finance report</b><span>Filter by period, company and provider. Export to Excel, print or save as PDF, or email it to yourself. A weekly and monthly copy can be sent automatically.</span><span class="ar" lang="ar">تصفية حسب الفترة والشركة والمزوّد، وتصدير إلى إكسل أو طباعة أو بريد، مع إرسال أسبوعي وشهري تلقائي.</span></figcaption>
+  </figure>
+</section>
+
+<section class="grp" id="assets">
+  <h2>Devices and subscriptions</h2>
+  <p class="lead">Devices carry photos of the device, the box and accessories. Subscriptions can be bulk licences (seats × price) or shared between companies, with the cost split equally.</p>
+  <div class="pair">
+    <figure>
+      <button class="shot" data-full="img/05-devices.webp" aria-label="Enlarge: devices"><img src="img/05-devices.webp" alt="Devices list with status, serial and photos" width="1366" height="860" loading="lazy"></button>
+      <figcaption><b>Devices</b><span>Assigned person, status, serial and photos.</span><span class="ar" lang="ar">الشخص المسؤول والحالة والرقم التسلسلي والصور.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="shot" data-full="img/04-subscriptions.webp" aria-label="Enlarge: subscriptions"><img src="img/04-subscriptions.webp" alt="Subscriptions list with product logos, companies, cost and renewal date" width="1366" height="860" loading="lazy"></button>
+      <figcaption><b>Subscriptions</b><span>Product logos, companies, payment method and renewal date.</span><span class="ar" lang="ar">شعارات المنتجات والشركات وطريقة الدفع وموعد التجديد.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="grp" id="admin">
+  <h2>Omar: control panel, settings and trash</h2>
+  <p class="lead">Omar can add, edit or delete anything. Nothing is erased at once: it goes to a trash and can be restored, and every action is written to the activity log.</p>
+  <figure>
+    <button class="shot tall" data-full="img/02-control.webp" aria-label="Enlarge: control panel"><img src="img/02-control.webp" alt="Control panel with alerts, counts, charts and quick links" loading="lazy"></button>
+    <figcaption><b>Control panel</b><span>What needs attention, the numbers for requests, tickets, subscriptions, devices and people, charts, and quick links.</span><span class="ar" lang="ar">ما يحتاج انتباهًا، وأرقام الطلبات والتذاكر والاشتراكات والأجهزة والأشخاص، ورسوم وروابط سريعة.</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <button class="shot" data-full="img/10-delete-dialog.webp" aria-label="Enlarge: delete dialog"><img src="img/10-delete-dialog.webp" alt="Dialog asking to move a device to the trash" loading="lazy"></button>
+      <figcaption><b>Safe delete</b><span>Deleting asks first and says what goes with the item.</span><span class="ar" lang="ar">الحذف يسأل أولًا ويذكر ما يتبع العنصر.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="shot" data-full="img/11-trash.webp" aria-label="Enlarge: trash"><img src="img/11-trash.webp" alt="Trash screen with a deleted device and Restore button" loading="lazy"></button>
+      <figcaption><b>Trash</b><span>Restore, or delete for good with an extra confirmation.</span><span class="ar" lang="ar">إرجاع أو حذف نهائي بعد تأكيد إضافي.</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <button class="shot tall" data-full="img/07-approvals.webp" aria-label="Enlarge: approvals settings"><img src="img/07-approvals.webp" alt="Approval chain settings per category" loading="lazy"></button>
+      <figcaption><b>Approvals</b><span>Who approves each kind of request, and in which order.</span><span class="ar" lang="ar">من يوافق على كل نوع من الطلبات وبأي ترتيب.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="shot tall" data-full="img/08-categories.webp" aria-label="Enlarge: categories settings"><img src="img/08-categories.webp" alt="Request and ticket categories with English and Arabic names" loading="lazy"></button>
+      <figcaption><b>Categories</b><span>Add request and ticket categories with English and Arabic names.</span><span class="ar" lang="ar">إضافة تصنيفات الطلبات والتذاكر بالاسمين العربي والإنجليزي.</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <button class="shot tall" data-full="img/09-mail.webp" aria-label="Enlarge: email settings"><img src="img/09-mail.webp" alt="Email and reminder settings" loading="lazy"></button>
+      <figcaption><b>Email and reminders</b><span>Sender, payment reminders and scheduled reports. Mail server passwords stay on the server.</span><span class="ar" lang="ar">المرسل وتذكيرات الدفع والتقارير المجدولة. كلمات سر البريد تبقى على الخادم.</span></figcaption>
+    </figure>
+    <figure>
+      <button class="shot" data-full="img/12-users.webp" aria-label="Enlarge: users"><img src="img/12-users.webp" alt="Users list with roles and companies" loading="lazy"></button>
+      <figcaption><b>Users</b><span>Roles, companies and active status.</span><span class="ar" lang="ar">الأدوار والشركات وحالة النشاط.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="grp" id="lang">
+  <h2>Arabic and phone</h2>
+  <p class="lead">Every screen works in English and Arabic (right to left), and on phones.</p>
+  <figure>
+    <button class="shot tall" data-full="img/14-control-ar.webp" aria-label="Enlarge: Arabic control panel"><img src="img/14-control-ar.webp" alt="The control panel in Arabic" loading="lazy"></button>
+    <figcaption><b>Control panel in Arabic</b><span class="ar" lang="ar">لوحة التحكم بالعربية، بالاتجاه من اليمين إلى اليسار.</span></figcaption>
+  </figure>
+  <div class="phones">
+    <figure><button class="shot" data-full="img/17-mobile.webp" aria-label="Enlarge: phone view"><img src="img/17-mobile.webp" alt="Control panel on a phone" loading="lazy"></button><figcaption><b>On a phone</b></figcaption></figure>
+    <figure><button class="shot" data-full="img/18-mobile-menu.webp" aria-label="Enlarge: phone menu"><img src="img/18-mobile-menu.webp" alt="Side menu open on a phone" loading="lazy"></button><figcaption><b>Menu on a phone</b></figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer>Not yet checked for real: Microsoft sign-in, MySQL, live email delivery and real phones. These need a test on the first deployment. · لم يُجرَّب بعد فعليًا: الدخول بمايكروسوفت وMySQL وإرسال البريد والهواتف الحقيقية.</footer>
+
+<dialog id="dlg"><div class="box"><button class="x" id="close" type="button">Close</button><img id="big" alt=""></div></dialog>
+<script>
+const dlg = document.getElementById('dlg'), big = document.getElementById('big');
+document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+  big.src = b.dataset.full; big.alt = b.querySelector('img').alt; dlg.showModal(); dlg.querySelector('.box').scrollTop = 0;
+}));
+document.getElementById('close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
